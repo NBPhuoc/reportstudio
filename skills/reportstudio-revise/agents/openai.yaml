@@ -1,0 +1,5 @@
+interface:
+  display_name: ReportStudio Revise
+  short_description: Apply versioned review feedback safely
+policy:
+  products: [CODEX]

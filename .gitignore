@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.env*
+!.env.example
+projects/
+inbox/
+environment/
+.reportstudio/
+*.designcraft
+*.pdf
+*.doc
+*.docx
+*.zip

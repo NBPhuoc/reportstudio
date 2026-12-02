@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "reportstudio-web",
+  "version": "0.2.0",
+  "description": "Review annual-report content and design, research evidence and visual assets, plan spreads, and export versioned context for local DesignCraft agents.",
+  "author": {
+    "name": "ReportStudio"
+  },
+  "keywords": [
+    "annual report",
+    "editorial design",
+    "DesignCraft",
+    "review",
+    "planning"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ReportStudio Web",
+        "shortDescription": "Report planning & review",
+        "longDescription": "A Vietnamese-first editorial planning and review assistant for annual reports. Research and verify content, develop visual direction, review uploaded PDFs, and export structured context for an independent local production agent. No access to local DesignCraft is assumed.",
+        "developerName": "ReportStudio",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Lập kế hoạch báo cáo thường niên từ tài liệu nguồn.",
+          "Review bản PDF và tạo danh sách chỉnh sửa theo spread.",
+          "Xuất context cho Agent local sau khi chốt thiết kế."
+        ]
+      }
+    }
+  }
+}
