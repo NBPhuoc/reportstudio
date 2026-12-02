@@ -1,19 +1,35 @@
-# Create a private GitHub toolkit repository (local)
+# GitHub repository and contributions
 
-Run inside extracted toolkit directory only, NOT the DesignWorkspace. Review files first. Use authenticated `gh` and `git` installed locally. Do not upload company data. If `reportstudio` already exists, stop and ask before using it. Do not force push.
+The canonical public toolkit repository is https://github.com/NBPhuoc/reportstudio.
 
-```powershell
-gh auth status
-# If necessary, authenticate interactively: gh auth login
-git init -b main
+## Install or update the toolkit
+
+For installation, copy the one-prompt setup instruction in [README.md](README.md). The agent clones or reuses the toolkit and provisions a separate local publishing workspace. Public HTTPS clone access does not require GitHub authentication.
+
+For maintenance or an authorized contribution, clone the toolkit into a dedicated checkout:
+
+```sh
+git clone https://github.com/NBPhuoc/reportstudio.git
+cd reportstudio
 git status --short
-git add -- .gitignore README.md GITHUB.md bootstrap.py setup.ps1 requirements.txt templates protocol skills tests web-plugin
-git diff --cached --stat
-git diff --cached --name-only
-git commit -m "ReportStudio workspace-first v0.2.1"
-gh repo create reportstudio --private --source . --remote origin --push
 ```
 
-If authentication, account permissions or existing remote prevent creation, report blocker. Confirm actual repository URL via `gh repo view --json url,visibility`; never claim created before result. Keep source repository separate from client project data and local workspace config.
+If you already have a checkout, verify its origin, branch, current commit and working tree before updating. Do not overwrite local changes or force push. Use a separate branch or fork for proposed changes and open a pull request if authorized. Authentication is needed only for operations requiring it (such as pushing to an authorized repository).
 
-For one-prompt onboarding on other computers, use the verified repository URL and the prompt in README.md. The agent executes the runbook after cloning.
+## Public-source hygiene
+
+Keep the toolkit checkout separate from the production workspace. Before every commit, inspect staged files and diffs. Never commit client reports, source documents, proprietary images, project contexts containing confidential information, local capability records, private configuration, credentials or tokens. Check repository history for previously committed sensitive material; ignoring a file does not remove it from history.
+
+Do not assume that public visibility grants a software license. Confirm the maintainer's permissions and any third-party asset/software license before redistribution. If reporting a bug, include only sanitized diagnostics, OS/architecture and relevant versions.
+
+## Changes to the toolkit
+
+Preserve the shared context protocol, stable IDs, revision lineage, source/asset checks and explicit approval gates. Test portable logic with the workspace Python environment:
+
+```text
+<venv-python> -m unittest discover -s tests -v
+```
+
+Run native DesignCraft and client smoke tests on the target OS before claiming support. Keep platform-specific examples conditional and use discovered paths and ports in actual commands.
+
+For a new installation, return to the [one-prompt quick start](README.md#quick-start--one-prompt).
