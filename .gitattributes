@@ -1,0 +1,6 @@
+# Keep canonical reference copies and hashes stable across checkout platforms.
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf

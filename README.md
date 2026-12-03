@@ -1,53 +1,72 @@
 # ReportStudio — Context-first publishing
 
-A shared JSON protocol and instruction-first workflow between ChatGPT Web and a local AI agent using DesignCraft MCP. No bundled Python utilities, virtualenv, custom CLI or required CI. DesignCraft creates, edits, renders and exports.
+Plan reports in ChatGPT Web, export a versioned JSON context, and build editable reports with a local AI agent and DesignCraft MCP. ReportStudio is an independent, public toolkit, not a renderer or a remote-control service.
 
-## Quick start — one prompt
+## Quick start
 
-Paste into a local agent with terminal/filesystem and MCP access:
+**1. Set up the local workspace once.** Paste this prompt into an agent with terminal, filesystem and MCP access:
 
 ```text
 Set up ReportStudio from https://github.com/NBPhuoc/reportstudio.
-Read README.md and AGENTS.md and execute the setup runbook.
-Detect my OS, existing DesignCraft and MCP configuration; reuse compatible tools,
-install only missing required dependencies with permission, and provision a separate workspace.
-Open DesignCraft and create the native visual smoke-test document from protocol/context-example.json.
-Do the work yourself; ask only for permissions, authentication, restart or real blockers.
-Preserve existing projects and settings. Return actual test artifacts and limitations.
+Read README.md, docs/SETUP.md and AGENTS.md and execute the setup runbook.
+Detect my environment, reuse compatible tools, request permission for missing
+dependencies/configuration, and create a separate workspace.
+Run the real DesignCraft visual smoke test and return the actual artifacts and limitations.
+Preserve existing projects and settings.
 ```
 
-### Agent setup runbook
-1. Detect OS, architecture, shell, client, working directory and writable paths. Clone/reuse verified repository or approved archive. Record origin/ref/commit; never reset local changes. Choose separate checkout and workspace.
-2. Discover installed DesignCraft Desktop/CLI and supported arguments; check official https://github.com/storytold/designcraft if missing. Install only actual required tools with permission (Git if cloning, Node only if selected client requires it). No ReportStudio Python requirement. Never blindly execute downloads or assume platform, ports or paths.
-3. Copy AGENTS.md, protocol/, examples/, tests/SMOKE.md and skills/ into workspace. Verify the client actually discovers all three local skills after installation, not just that files exist. For Codex install skills under workspace .agents/skills/; other clients use documented discovery paths. Preserve unrelated instructions/configuration; review diff and back up existing files. With consent remove only old ReportStudio-managed scripts/skills, not projects, user runtimes or shared files. Record resolved paths, commit and progress in environment/setup.md.
-4. Discover actual MCP server definitions and tools. Reuse existing connections. Historical command shapes CLI mcp, CLI mcp --connect PORT, desktop --control PORT are examples only; verify against installed version. Use loopback only, verify endpoint owner, request consent before config changes or restarting unsaved work. Reload client if needed. Test actual tools, not just port/config.
-5. Open actual DesignCraft and run tests/SMOKE.md using protocol/context-example.json. Create eight editable pages, export native previews, inspect and save/reopen. PDF optional if supported. Record actual evidence PASS/PARTIAL/BLOCKED and mode. Do not touch real reports; no unrelated source reader or image/PDF utility tests. Resume from environment/setup.md if interrupted.
-6. Return artifacts and exact tested capabilities. Stop setup, no production.
+**2. Install the Web plugin once.** Package [web-plugin/](web-plugin/) (its plugin.json and skills/ contents, not the parent folder) as a ZIP and import it as a private plugin in ChatGPT if your account supports it. Alternatively install the individual skills with their references intact in a compatible Skills library. Enable/select the installed skills when needed. The source repository is public; an imported plugin may be private to your account. Cloning does not install the Web plugin.
 
-## Install Web once
+**3. Use short natural requests in your daily workflow.**
 
-ReportStudio Web is a standalone skills-only ChatGPT plugin. The source lives in [web-plugin/](web-plugin/); package the contents of that directory (plugin.json and skills/) as a single ZIP and create/import a private plugin in ChatGPT if supported by your account. Install or enable it explicitly, then select it in a conversation when necessary. Alternatively install the individual skill folders with their references intact in a compatible Skills library. Merely cloning GitHub or selecting a project does not install the Web plugin. Each Web skill carries the exact canonical protocol/schema so there is no need to paste links or prompts. After an update, replace the installed plugin with the matching release; existing project snapshots remain unchanged.
-
-## Daily workflow — skill-first
-
-| Where | Say (Vietnamese or English) | Skill |
+| Where | Say | Skill |
 | --- | --- | --- |
 | Web | Xuất context / Export context | reportstudio-export-context |
 | Web | Review thiết kế / Review design | reportstudio-review-design |
 | Web | Cập nhật context / Update context | reportstudio-web-update-context |
 | Local | Thực hiện context này / Apply this context | reportstudio-produce or reportstudio-update-context |
 
-Normal conversation is enough; no exact magic phrase or long prompt is required. If automatic matching is unavailable, explicitly select the relevant skill in the client. A file attachment alone triggers inspection, not authorization to modify a document. A short explicit apply request is enough for ready approved scope.
+Transfer the complete JSON and referenced files to Local. Local routes by project ID, revision and hash and returns editable output, native previews, receipt.json and changes.md. Send the exact context, receipt and relevant previews back to Web for review or revision. An attachment alone permits inspection, not edits. If matching is unavailable, select the appropriate skill or load its instructions directly.
 
-### Web and Local handoff
+## Requirements and configuration
 
-Use the installed Web skill in the conversation with relevant approved content. For an update include the previous exact JSON, local receipt and any relevant previews; for review include actual previews/PDF. The export/update skill writes a downloadable full JSON. Give that JSON plus referenced assets/source files to the local agent. Local automatically routes by project_id, revision and hash. It returns native previews, receipt.json and changes.md. Send those files back to Web for review. The plugin does not remotely control DesignCraft or automatically transfer files to your machine.
+- **Web:** compatible ChatGPT plugin/Skills access. No Python, Node or local DesignCraft required for Web.
+- **Local:** a terminal/filesystem-capable agent and actual compatible DesignCraft MCP tools. Supported production modes and platforms depend on the installed DesignCraft version and client; Windows, macOS and Linux are not automatically certified. Git is needed only if cloning; Node only if the chosen client requires it. No bundled runtime, bootstrap script or Python production dependency.
+- **Contributors:** Python 3.11+ and optional development dependencies for protocol tests. CI is not part of user setup or production.
 
-### Fallback only
+Choose paths explicitly in your setup request or use these optional environment variables. They are inputs interpreted by the setup agent, not flags to a ReportStudio CLI.
 
-Without installed/discovered skills, attach the canonical protocol and schema to Web and ask for a context export; on Local open the workspace so AGENTS.md and skills are available. Do not require users to memorize long prompts.
+| Variable | Purpose |
+| --- | --- |
+| REPORTSTUDIO_CHECKOUT | Existing toolkit checkout or desired checkout path |
+| REPORTSTUDIO_WORKSPACE | Separate writable production workspace |
+| REPORTSTUDIO_DESIGNCRAFT_PATH | Existing DesignCraft executable or installation location |
 
-## Repository
-AGENTS.md — routing; protocol/ — canonical schema, receipt, sample; skills/ — setup, produce, update-context; web-plugin/ — installable Web plugin source (three skills); examples/ — original SVG; tests/SMOKE.md — native visual test. No CI requirement.
+Explicit request > environment variable > verified previous setup record > discovery and a user-approved writable default. Never assume a drive letter, home path, executable or control port. See [setup runbook](docs/SETUP.md) for details.
 
-Keep confidential reports, context files, source assets, credentials and generated artifacts outside this public repository. No explicit license supplied; public visibility alone does not grant unrestricted reuse. Independent toolkit, no affiliation implied.
+## Documentation
+
+| File | Purpose |
+| --- | --- |
+| [docs/SETUP.md](docs/SETUP.md) | Agent setup, discovery, configuration and repair |
+| [AGENTS.md](AGENTS.md) | Local routing and operating instructions |
+| [protocol/PROTOCOL.md](protocol/PROTOCOL.md) | Canonical JSON contract and revision rules |
+| [skills/](skills/) / [web-plugin/](web-plugin/) | Local and Web skills |
+| [tests/SMOKE.md](tests/SMOKE.md) | Native DesignCraft visual acceptance test |
+| [GITHUB.md](GITHUB.md) | Contribution and automated test instructions |
+| [SECURITY.md](SECURITY.md) | Public repository and private data policy |
+
+After updating the toolkit, refresh installed Web skills/plugin and local managed instructions from the same revision; preserve accepted project snapshots. Without installed Web skills, attach the canonical protocol and schema and ask for an export.
+
+## Development tests
+
+```sh
+python -m pip install -r requirements-dev.txt
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions runs portable protocol tests on Windows, macOS and Linux. Native DesignCraft rendering, MCP compatibility and visual QA remain separate manual checks.
+
+## License
+
+ReportStudio source and original synthetic examples are provided under the [MIT License](LICENSE). Third-party tools, fonts, assets and client content retain their respective licenses; DesignCraft is separate.

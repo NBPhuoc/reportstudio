@@ -1,0 +1,2 @@
+# Contributor/CI only; not required by the local or Web workflow.
+jsonschema==4.25.1

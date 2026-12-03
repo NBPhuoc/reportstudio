@@ -12,3 +12,13 @@ environment/
 *.doc
 *.docx
 *.zip
+
+# Local-only material (keep production workspaces outside the checkout).
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+local-config.json
+*.local.json
