@@ -1,5 +1,2 @@
-# ReportStudio project instructions
-
-Read workspace AGENTS.md. Use this project directory only; resolve context by stable project ID and exact hash. `incoming/` contains unapproved candidates; `context/` contains immutable staged snapshots. `bindings/` records local file paths and SHA-256. `qa/` contains readiness/receipt evidence. `decisions/` contains local approvals. Read the applicable latest records, not all history indiscriminately. Source and asset files are immutable inputs; processed copies are separate.
-
-Do not write DesignCraft documents until the workspace gate passes and semantic feasibility is confirmed. Do not research or design missing requirements locally. If user asks to change content, visuals or material layout, request an updated Web context or an explicit revision from user (through the same protocol). Never overwrite staged JSON, original source or approved checkpoint. Stop on project ID, scope, hash or revision mismatch. For page/spread review stop after the approved unit and obtain next-unit approval; batch does not waive final QA.
+# Project instructions
+Follow workspace AGENTS.md and protocol/PROTOCOL.md. Preserve originals, accepted snapshots and previous outputs. Inspect current.json and receipt before writes.

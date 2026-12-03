@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "reportstudio-web",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Review annual-report content and design, research evidence and visual assets, plan spreads, and export versioned context for local DesignCraft agents.",
   "author": {
     "name": "ReportStudio"

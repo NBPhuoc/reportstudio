@@ -1,7 +1,0 @@
----
-name: reportstudio-revise
-description: "Apply an approved revised ReportStudio context after PDF review; validate exact lineage, audit new inputs, protect unaffected spreads, execute targeted DesignCraft changes and export next review packet. Use only for local implementation, not creative research or content writing."
----
-# Revision production
-
-Read workspace and project AGENTS.md, [READINESS.md](references/READINESS.md) and [PROTOCOL.md](references/PROTOCOL.md). Use canonical workspace CLI and reportstudio-produce workflow. Load exact prior staged context, actual reviewed PDF/receipt, latest checkpoint and new full context. Compare project IDs, lineage hashes, stable spread IDs and scope; never rely on page numbers or silently rebase. Prepare incoming candidate; bind actual approved files, audit and inspect semantic feasibility. Return gaps to Web/user instead of researching or inventing missing content, visuals or layout. No edits outside scope. Ask explicit approval of hash, scope, bindings, mode; gate performs immutable staging and prior receipt checks. Checkpoint then implement only approved changes. If page counts change disclose downstream pagination and remap stable IDs. Render changed pages, compare before/after and unaffected pages; verify source, visual/technical acceptance and mandatory QA. Return matching proof/receipt/context, evidence and unresolved issues. Close findings only with evidence. Stop at approved review gate; external publication requires separate authorization.

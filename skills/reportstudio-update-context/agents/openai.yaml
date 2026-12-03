@@ -1,0 +1,3 @@
+interface:
+  display_name: "ReportStudio Update Context"
+  short_description: "Compare and apply context revisions."

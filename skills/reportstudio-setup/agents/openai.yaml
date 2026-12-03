@@ -1,5 +1,3 @@
 interface:
-  display_name: ReportStudio Setup
-  short_description: Verify local environment and MCP readiness
-policy:
-  products: [CODEX]
+  display_name: "ReportStudio Setup"
+  short_description: "Configure and test DesignCraft."

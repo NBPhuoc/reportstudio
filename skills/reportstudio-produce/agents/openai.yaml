@@ -1,5 +1,3 @@
 interface:
-  display_name: ReportStudio Produce
-  short_description: Validate context and build editable reports
-policy:
-  products: [CODEX]
+  display_name: "ReportStudio Produce"
+  short_description: "Build editable reports from JSON."

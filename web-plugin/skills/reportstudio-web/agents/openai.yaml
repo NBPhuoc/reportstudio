@@ -1,6 +1,3 @@
 interface:
-  display_name: ReportStudio Web
-  short_description: Plan, research, review and export report context
-  default_prompt: Review or plan an annual report and prepare a versioned local-agent context.
-policy:
-  products: [CHAT]
+  display_name: "ReportStudio Web"
+  short_description: "Plan and export context."
