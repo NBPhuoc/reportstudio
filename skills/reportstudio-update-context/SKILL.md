@@ -1,6 +1,6 @@
 ---
 name: reportstudio-update-context
-description: "Import a newer full context snapshot, compare version lineage and semantic changes, update affected native DesignCraft layouts and retain previous versions."
+description: "Import a newer full context snapshot, compare version lineage and semantic changes, update affected native DesignCraft layouts and retain previous versions. Trigger automatically for a matching existing project with a newer context, or short requests such as Cập nhật context, Update context, Apply this context. Inspect attachment-only without writes; explicit apply authorizes ready scope."
 ---
 Read workspace protocol/PROTOCOL.md, context and receipt schemas. Load current.json, exact accepted bytes, prior receipt and actual editable base. Verify project ID, schema, next revision and parent SHA-256. Exact duplicate resumes/no-op; conflicting same revision, stale/skipped version, wrong parent or unresolved partial blocks. Never overwrite.
 

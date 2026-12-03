@@ -1,0 +1,619 @@
+{
+  "schema_version": "2.0",
+  "project_id": "visual-smoke",
+  "revision": 1,
+  "parent_context_sha256": null,
+  "title": "Atlas 2026 — Synthetic visual test",
+  "language": "vi",
+  "status": "ready",
+  "mode": "batch",
+  "summary": "Eight editable synthetic A4 pages; not a real company report.",
+  "document": {
+    "width_mm": 210,
+    "height_mm": 297,
+    "bleed_mm": 3,
+    "facing_pages": true,
+    "margin_mm": 16,
+    "grid_columns": 6,
+    "gutter_mm": 4
+  },
+  "design": {
+    "palette": {
+      "navy": "#142B42",
+      "teal": "#007D79",
+      "cream": "#F4F0E6",
+      "gold": "#DCA54A",
+      "ink": "#203140",
+      "white": "#FFFFFF"
+    },
+    "typography": {
+      "display": {
+        "family": "Noto Sans",
+        "size_pt": 36,
+        "weight": "bold",
+        "leading_pt": 42
+      },
+      "heading": {
+        "family": "Noto Sans",
+        "size_pt": 22,
+        "weight": "bold",
+        "leading_pt": 28
+      },
+      "body": {
+        "family": "Noto Sans",
+        "size_pt": 10,
+        "weight": "regular",
+        "leading_pt": 15
+      },
+      "caption": {
+        "family": "Noto Sans",
+        "size_pt": 8,
+        "weight": "regular",
+        "leading_pt": 11
+      }
+    },
+    "art_direction": "Restrained editorial report, asymmetric grid, editable vector graphics. Installed Vietnamese-capable sans fallback permitted for fixture only.",
+    "constraints": [
+      "Synthetic content only",
+      "No external downloads",
+      "Native editable objects, not flattened pages",
+      "Proportional image fit",
+      "No overset or accidental overlap"
+    ]
+  },
+  "sources": [
+    {
+      "id": "fixture",
+      "title": "Synthetic fixture data",
+      "locator": "embedded:fixture",
+      "status": "synthetic",
+      "sha256": null
+    }
+  ],
+  "assets": [
+    {
+      "id": "sample-art",
+      "kind": "svg",
+      "locator": "repo:examples/sample-art.svg",
+      "sha256": null,
+      "rights": "approved",
+      "notes": "Original synthetic illustration; preserve aspect ratio."
+    }
+  ],
+  "spreads": [
+    {
+      "id": "cover",
+      "title": "Cover",
+      "pages": 1,
+      "layout": "Full-bleed navy cover; asymmetric title left, layered teal and gold geometry right.",
+      "visual_direction": "High contrast, intentional decorative overlap.",
+      "blocks": [
+        {
+          "id": "cover-title",
+          "kind": "heading",
+          "text": "ATLAS 2026",
+          "data": null,
+          "placement": "x16 y65 w118 mm",
+          "style": "display white",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        },
+        {
+          "id": "cover-sub",
+          "kind": "body",
+          "text": "BÁO CÁO THƯỜNG NIÊN — MẪU KIỂM THỬ",
+          "data": null,
+          "placement": "below title",
+          "style": "body white",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        },
+        {
+          "id": "cover-art",
+          "kind": "decoration",
+          "text": null,
+          "data": null,
+          "placement": "right third, nested diagonal shapes clipped at trim",
+          "style": "teal/gold",
+          "source_ids": [],
+          "asset_ids": []
+        }
+      ],
+      "acceptance": [
+        "Title clear at thumbnail size",
+        "Bleed reaches edge",
+        "No text collision"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "opener",
+      "title": "Chapter opener",
+      "pages": 1,
+      "layout": "Cream background, large chapter numeral, vertical rule, image frame below.",
+      "visual_direction": "Crop art with clear quiet space.",
+      "blocks": [
+        {
+          "id": "opener-title",
+          "kind": "heading",
+          "text": "01 / Tổng quan doanh nghiệp",
+          "data": null,
+          "placement": "top-left",
+          "style": "display navy",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        },
+        {
+          "id": "opener-copy",
+          "kind": "body",
+          "text": "Tăng trưởng bền vững bắt đầu từ những quyết định có trách nhiệm. Nội dung giả lập kiểm tra dấu tiếng Việt, khoảng cách dòng và hệ thống phân cấp.",
+          "data": null,
+          "placement": "columns 1–4 below title",
+          "style": "body ink",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        },
+        {
+          "id": "opener-img",
+          "kind": "image",
+          "text": null,
+          "data": null,
+          "placement": "x16 y128 w178 h130 mm, crop to fill",
+          "style": "native frame",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": [
+            "sample-art"
+          ]
+        }
+      ],
+      "acceptance": [
+        "Vietnamese glyphs correct",
+        "Crop not stretched",
+        "Editable frame"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "divider",
+      "title": "Visual interlude",
+      "pages": 1,
+      "layout": "Full-page cream and teal bands with inset illustration.",
+      "visual_direction": "Asymmetric composition, generous negative space.",
+      "blocks": [
+        {
+          "id": "divider-title",
+          "kind": "heading",
+          "text": "Tầm nhìn và hành động",
+          "data": null,
+          "placement": "top left",
+          "style": "display navy",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        },
+        {
+          "id": "divider-img",
+          "kind": "image",
+          "text": null,
+          "data": null,
+          "placement": "center, 130 x 85 mm contain",
+          "style": "native frame",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": [
+            "sample-art"
+          ]
+        },
+        {
+          "id": "divider-cap",
+          "kind": "caption",
+          "text": "Hình minh họa giả lập",
+          "data": null,
+          "placement": "under image",
+          "style": "caption ink",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        }
+      ],
+      "acceptance": [
+        "Contain fit without distortion",
+        "Consistent spacing"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "profile",
+      "title": "Editorial spread",
+      "pages": 2,
+      "layout": "Left page three text columns and KPI band; right page staggered timeline and inset illustration.",
+      "visual_direction": "Align baselines and avoid gutter collision.",
+      "blocks": [
+        {
+          "id": "profile-title",
+          "kind": "heading",
+          "text": "Hành trình phát triển",
+          "data": null,
+          "placement": "left page top",
+          "style": "heading navy",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        },
+        {
+          "id": "profile-copy",
+          "kind": "body",
+          "text": "Đổi mới công nghệ, nâng cao năng lực vận hành và phát triển đội ngũ là ba nền tảng của mô hình giả lập. Các hoạt động được tổ chức theo nguyên tắc minh bạch và hiệu quả. Nội dung này không đại diện cho doanh nghiệp thực tế. Mỗi giai đoạn cần có mục tiêu rõ ràng và cơ chế đánh giá phù hợp.",
+          "data": null,
+          "placement": "left three columns",
+          "style": "body ink",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        },
+        {
+          "id": "profile-kpi",
+          "kind": "callout",
+          "text": "240 nhân sự | 12 dự án | 98% hoàn thành",
+          "data": null,
+          "placement": "left lower band, three cells",
+          "style": "heading teal",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        },
+        {
+          "id": "profile-time",
+          "kind": "diagram",
+          "text": null,
+          "data": {
+            "nodes": [
+              {
+                "id": "y22",
+                "label": "2022 — Khởi động"
+              },
+              {
+                "id": "y24",
+                "label": "2024 — Mở rộng"
+              },
+              {
+                "id": "y26",
+                "label": "2026 — Tối ưu"
+              }
+            ],
+            "edges": [
+              [
+                "y22",
+                "y24"
+              ],
+              [
+                "y24",
+                "y26"
+              ]
+            ]
+          },
+          "placement": "right upper area, staggered timeline",
+          "style": "editable nodes and connectors",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        },
+        {
+          "id": "profile-img",
+          "kind": "image",
+          "text": null,
+          "data": null,
+          "placement": "right lower right, 70 x 50 mm contain",
+          "style": "native frame",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": [
+            "sample-art"
+          ]
+        }
+      ],
+      "acceptance": [
+        "Correct left/right order",
+        "KPI alignment",
+        "Timeline endpoints correct"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "finance",
+      "title": "Financial dashboard",
+      "pages": 2,
+      "layout": "Left grouped bar chart and KPI; right financial table, alternating rows, total and footnote.",
+      "visual_direction": "High density with legible labels and numeric alignment.",
+      "blocks": [
+        {
+          "id": "fin-title",
+          "kind": "heading",
+          "text": "Kết quả hoạt động",
+          "data": null,
+          "placement": "left top",
+          "style": "heading navy",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        },
+        {
+          "id": "fin-chart",
+          "kind": "chart",
+          "text": null,
+          "data": {
+            "labels": [
+              "2024",
+              "2025",
+              "2026"
+            ],
+            "series": [
+              {
+                "name": "Doanh thu",
+                "values": [
+                  120,
+                  150,
+                  180
+                ]
+              },
+              {
+                "name": "Chi phí",
+                "values": [
+                  95,
+                  110,
+                  135
+                ]
+              }
+            ],
+            "unit": "tỷ đồng"
+          },
+          "placement": "left middle",
+          "style": "native chart or editable bars",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        },
+        {
+          "id": "fin-kpi",
+          "kind": "callout",
+          "text": "180 tỷ đồng doanh thu giả lập",
+          "data": null,
+          "placement": "left bottom",
+          "style": "display teal",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        },
+        {
+          "id": "fin-table",
+          "kind": "table",
+          "text": null,
+          "data": {
+            "columns": [
+              "Chỉ tiêu",
+              "2024",
+              "2025",
+              "2026"
+            ],
+            "rows": [
+              [
+                "Doanh thu",
+                120,
+                150,
+                180
+              ],
+              [
+                "Chi phí",
+                95,
+                110,
+                135
+              ],
+              [
+                "Lợi nhuận giả lập",
+                25,
+                40,
+                45
+              ],
+              [
+                "Tỷ suất (%)",
+                20.83,
+                26.67,
+                25
+              ]
+            ]
+          },
+          "placement": "right x16 y35 w178 mm",
+          "style": "header navy; numbers right aligned",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        },
+        {
+          "id": "fin-note",
+          "kind": "caption",
+          "text": "Đơn vị: tỷ đồng, trừ tỷ suất. Dữ liệu giả lập.",
+          "data": null,
+          "placement": "below table",
+          "style": "caption ink",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        }
+      ],
+      "acceptance": [
+        "Chart values exact",
+        "Legend readable",
+        "Table no truncation"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "risk",
+      "title": "Risk and governance",
+      "pages": 1,
+      "layout": "Asymmetric four risk cards, compact matrix and organization diagram in lower half.",
+      "visual_direction": "Use no invented risk scores; clean orthogonal connectors.",
+      "blocks": [
+        {
+          "id": "risk-title",
+          "kind": "heading",
+          "text": "Quản trị rủi ro",
+          "data": null,
+          "placement": "top",
+          "style": "heading navy",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        },
+        {
+          "id": "risk-copy",
+          "kind": "body",
+          "text": "Kinh tế: theo dõi nhu cầu. Thanh khoản: giám sát dòng tiền. Vận hành: chuẩn hóa quy trình. Tuân thủ: cập nhật quy định.",
+          "data": null,
+          "placement": "four compact cards",
+          "style": "body ink",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        },
+        {
+          "id": "risk-table",
+          "kind": "table",
+          "text": null,
+          "data": {
+            "columns": [
+              "Rủi ro",
+              "Kiểm soát"
+            ],
+            "rows": [
+              [
+                "Kinh tế",
+                "Theo dõi"
+              ],
+              [
+                "Thanh khoản",
+                "Giám sát"
+              ],
+              [
+                "Vận hành",
+                "Chuẩn hóa"
+              ],
+              [
+                "Tuân thủ",
+                "Cập nhật"
+              ]
+            ]
+          },
+          "placement": "middle",
+          "style": "compact table",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        },
+        {
+          "id": "risk-org",
+          "kind": "diagram",
+          "text": null,
+          "data": {
+            "nodes": [
+              {
+                "id": "board",
+                "label": "HĐQT"
+              },
+              {
+                "id": "audit",
+                "label": "Kiểm toán"
+              },
+              {
+                "id": "ops",
+                "label": "Điều hành"
+              },
+              {
+                "id": "fin",
+                "label": "Tài chính"
+              },
+              {
+                "id": "hr",
+                "label": "Nhân sự"
+              }
+            ],
+            "edges": [
+              [
+                "board",
+                "audit"
+              ],
+              [
+                "board",
+                "ops"
+              ],
+              [
+                "ops",
+                "fin"
+              ],
+              [
+                "ops",
+                "hr"
+              ]
+            ]
+          },
+          "placement": "lower half, hierarchy",
+          "style": "editable nodes",
+          "source_ids": [
+            "fixture"
+          ],
+          "asset_ids": []
+        }
+      ],
+      "acceptance": [
+        "Card padding consistent",
+        "Connectors correct",
+        "Dense page legible"
+      ],
+      "status": "approved"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "fixture-plan",
+      "scope": "global",
+      "decision": "Use only embedded synthetic data and supplied SVG.",
+      "status": "approved"
+    }
+  ],
+  "issues": [],
+  "change_scope": [
+    "cover",
+    "opener",
+    "divider",
+    "profile",
+    "finance",
+    "risk"
+  ],
+  "removed_spread_ids": []
+}
